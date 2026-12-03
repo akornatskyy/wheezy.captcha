@@ -1,7 +1,7 @@
 from wheezy.core.descriptors import attribute
 
 
-class CaptchaMixin(object):
+class CaptchaMixin:
     @attribute
     def challenge_code(self):
         return self.captcha_context.get_challenge_code(self.request)
@@ -12,14 +12,9 @@ class CaptchaMixin(object):
     def captcha_widget(self, path):
         ctx = self.captcha_context
         return (
-            '<img id="captcha" src="%s?%s=%s" title="%s" />'
-            '<input type="hidden" name="%s" value="%s" />'
-            % (
-                path,
-                ctx.challenge_key,
-                self.challenge_code,
-                self._("If you cannot read, click to generate a new one."),
-                ctx.challenge_key,
-                self.challenge_code,
-            )
+            f'<img id="captcha" src="{path}?{ctx.challenge_key}='
+            f'{self.challenge_code}" title="'
+            f'{self._("If you cannot read, click to generate a new one.")}" />'
+            f'<input type="hidden" name="{ctx.challenge_key}" '
+            f'value="{self.challenge_code}" />'
         )

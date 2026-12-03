@@ -14,12 +14,12 @@ from wheezy.http import (
 )
 
 
-class FileAdapter(object):
+class FileAdapter:
     def __init__(self, response):
         self.write = response.write_bytes
 
 
-class CaptchaContext(object):
+class CaptchaContext:
     def __init__(
         self,
         image,

@@ -59,3 +59,17 @@ pythonpath = ["src"]
 [tool.coverage.run]
 source = ["src/wheezy/captcha"]
 omit = ["*/test_*.py", "*/tests/*"]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "N", "C90", "UP"]
+ignore = ["B905"]  # existing code, fix later
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+case-sensitive = true

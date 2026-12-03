@@ -4,10 +4,10 @@ try:  # pragma: nocover
     from PIL.ImageDraw import Draw
     from PIL.ImageFont import truetype
 except ImportError:  # pragma: nocover
-    import Image  # noqa
+    import Image
     import ImageFilter  # noqa
     from ImageColor import getrgb  # noqa
-    from ImageDraw import Draw  # noqa
+    from ImageDraw import Draw
     from ImageFont import truetype  # noqa
 
 # PIL, Pillow < 10

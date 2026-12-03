@@ -20,41 +20,43 @@ def welcome(request):
             message = "Well done!"
     challenge_code = captcha.get_challenge_code(request)
     response = HTTPResponse()
-    response.write("""
+    response.write(
+        f"""
 <html><head><style>
-span {color: green;}
-span.error {color:red;}
-input[type=text] {width:200;text-transform: uppercase;}
-#captcha {display:block; width:200; height:75}
+span {{color: green;}}
+span.error {{color:red;}}
+input[type=text] {{width:200;text-transform: uppercase;}}
+#captcha {{display:block; width:200; height:75}}
 </style></head><body>
 <html><body>
 <h2>Captcha Verification: wheezy.http demo</h2>
-<span><b>%s</b></span>
+<span><b>{message}</b></span>
 <form method="post">
 <p>Please enter the text from image:</p>
 <p>
     <label for="turing_number">
-        <img id="captcha" src="/captcha.jpg?c=%s" />
-        <input type="hidden" name="c" value="%s" />
+        <img id="captcha" src="/captcha.jpg?c={challenge_code}" />
+        <input type="hidden" name="c" value="{challenge_code}" />
     </label>
     <input id="turing_number" name="turing_number" type="text"
         maxlength="4" autocomplete="off" />
-    <span class="error">%s</span>
+    <span class="error">{error}</span>
 </p>
 <p><input type="submit" value="Verify"></p>
 </form>
 <script>
 window.onload=function()
-{
+{{
     c = document.getElementById('captcha');
-    c.onclick = function() {
+    c.onclick = function() {{
         this.src=this.src.replace(/&r=\\d+/g,'') + '&r=' + \
             Math.floor(Math.random() * 100 + 1);
-    };
-}
+    }};
+}}
 </script>
 </body></html>
-    """ % (message, challenge_code, challenge_code, error))
+    """
+    )
     return response
 
 

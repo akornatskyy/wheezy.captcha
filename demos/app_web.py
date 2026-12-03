@@ -37,7 +37,8 @@ class WelcomeHandler(BaseHandler, CaptchaMixin):
         return self.get("Well done!")
 
 
-templates = {"welcome": """@require(m, captcha, path_for, errors)
+templates = {
+    "welcome": """@require(m, captcha, path_for, errors)
 <html><head><style>
 span {color: green;}
 span.error {color:red;}
@@ -69,7 +70,8 @@ window.onload=function()
     };
 }
 </script>
-</body></html>"""}
+</body></html>"""
+}
 
 engine = Engine(
     loader=DictLoader(templates),
