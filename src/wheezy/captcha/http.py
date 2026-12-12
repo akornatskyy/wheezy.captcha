@@ -1,4 +1,5 @@
 import random
+import re
 from datetime import timedelta
 from time import time
 from uuid import uuid4
@@ -12,6 +13,8 @@ from wheezy.http import (
     bad_request,
     response_cache,
 )
+
+RE_CHALLENGE_CODE = re.compile(r"[A-Za-z0-9_-]{22}")
 
 
 class FileAdapter:
@@ -85,10 +88,11 @@ class CaptchaContext:
         return handler
 
     def get_challenge_code(self, request):
-        if self.challenge_key not in request.query:
-            return shrink_uuid(uuid4())
-        else:
-            return request.query[self.challenge_key][0]
+        if self.challenge_key in request.query:
+            code = request.query[self.challenge_key][0]
+            if RE_CHALLENGE_CODE.fullmatch(code):
+                return code
+        return shrink_uuid(uuid4())
 
     def validate(self, request, errors, gettext):
         if not self.enabled:
